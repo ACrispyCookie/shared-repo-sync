@@ -29,8 +29,8 @@
       "lfs": false
     },
     {
-      "name": "ECE338-Parallel-Computer-Architecture",
-      "source": "https://github.com/PANAGIVTHS/ECE338-Parallel-Computer-Architecture.git",
+      "name": "GPGPU",
+      "source": "https://github.com/RISCV-GPGPU/GPGPU.git",
       "destination": "https://github.com/ACrispyCookie/GPGPU.git",
       "default_branch": "main",
       "lfs": false
