@@ -56,7 +56,7 @@
       "destination": "https://github.com/ACrispyCookie/ECE457-Computer-Vision.git",
       "default_branch": "main",
       "lfs": false,
-      "private": false
+      "private": true
     }
   ]
 }

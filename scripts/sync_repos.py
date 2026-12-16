@@ -31,7 +31,7 @@ def mask_token(value: str) -> str:
 def with_token(url: str, token: str) -> str:
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != "github.com":
-        raise ValueError(f"Only https://github.com/... destinations are supported, got: {url}")
+        raise ValueError(f"Only https://github.com/... URLs are supported, got: {url}")
     return urlunparse(parsed._replace(netloc=f"x-access-token:{token}@{parsed.netloc}"))
 
 
@@ -145,7 +145,7 @@ def sync_repo(repo: dict[str, object], token: str) -> None:
     try:
         bare = workdir / "repo.git"
         ensure_destination_repository(destination, token, private)
-        run(["git", "clone", "--mirror", source, str(bare)])
+        run(["git", "clone", "--mirror", with_token(source, token), str(bare)])
         if use_lfs:
             run(["git", "lfs", "fetch", "--all"], cwd=bare)
         run(["git", "remote", "set-url", "--push", "origin", with_token(destination, token)], cwd=bare)

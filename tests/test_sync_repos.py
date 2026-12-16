@@ -89,5 +89,25 @@ class EnsureDestinationRepositoryTests(unittest.TestCase):
         self.assertEqual(json.loads(calls[2][2]), {"name": "new-repo", "private": True})
 
 
+class SyncRepoTests(unittest.TestCase):
+    def test_source_clone_is_authenticated(self):
+        repo = {
+            "name": "private-repo",
+            "source": "https://github.com/Someone/private-repo.git",
+            "destination": "https://github.com/ACrispyCookie/private-repo.git",
+            "private": True,
+        }
+        with (
+            patch.object(sync_repos, "ensure_destination_repository"),
+            patch.object(sync_repos, "exclude_github_pull_refs"),
+            patch.object(sync_repos, "run") as run,
+        ):
+            sync_repos.sync_repo(repo, "token")
+
+        clone = run.call_args_list[0].args[0]
+        self.assertEqual(clone[:3], ["git", "clone", "--mirror"])
+        self.assertEqual(clone[3], "https://x-access-token:token@github.com/Someone/private-repo.git")
+
+
 if __name__ == "__main__":
     unittest.main()
