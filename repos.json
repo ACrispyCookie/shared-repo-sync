@@ -49,6 +49,14 @@
       "default_branch": "main",
       "lfs": false,
       "private": false
+    },
+    {
+      "name": "ECE457-Computer-Vision",
+      "source": "https://github.com/PANAGIVTHS/ECE457-Computer-Vision.git",
+      "destination": "https://github.com/ACrispyCookie/ECE457-Computer-Vision.git",
+      "default_branch": "main",
+      "lfs": false,
+      "private": false
     }
   ]
 }
